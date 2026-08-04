@@ -1,0 +1,11 @@
+[Unit]
+Description=Vanguard one-shot Fathom ML behavior check
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/AI/Vanguard
+Environment=PYTHONPATH=%h/AI/Vanguard
+EnvironmentFile=-%h/AI/Vanguard/.env
+EnvironmentFile=-%h/bb/secrets/hexstrike.env
+ExecStart=%h/AI/Fathom/.venv/bin/python -m vanguard monitor

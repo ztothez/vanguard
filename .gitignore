@@ -1,0 +1,13 @@
+# secrets
+.env
+*.env
+secrets/
+
+# python
+__pycache__/
+*.pyc
+
+# runtime state (regenerated, not needed in repo)
+data/state.json
+data/telegram_offset.json
+data/fathom.kill

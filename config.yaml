@@ -1,0 +1,34 @@
+# Vanguard — device defense guard for Fathom ML / hunt behavior
+version: 1
+fathom_root: /home/ztothez/AI/Fathom
+fathom_health: http://127.0.0.1:8765/health
+fathom_knowledge: http://127.0.0.1:8765/api/knowledge/status
+kill_file: /home/ztothez/AI/Vanguard/data/fathom.kill
+state_file: /home/ztothez/AI/Vanguard/data/state.json
+guard_host: 127.0.0.1
+guard_port: 8766
+
+# Cronitor monitor key (create in Cronitor UI, or leave blank to skip pings)
+cronitor_monitor: fathom-ml-vanguard
+
+# Behavior trips → Telegram + Cronitor fail; auto_kill stops fathom-serve
+auto_kill_on_trip: true
+checks:
+  learn_network_env: true          # FATHOM_ML_LEARN_NETWORK must stay off
+  harvest_without_assist_ok: true  # informational
+  banned_child_procs: true         # nuclei/sqlmap/ffuf/masscan under fathom
+  kill_file_present: true          # report if already killed
+  fathom_unreachable: false        # alert if serve down (noisy; off by default)
+
+banned_process_names:
+  - nuclei
+  - sqlmap
+  - ffuf
+  - masscan
+  - zap-cli
+  - zap.sh
+
+telegram_prefix: "[Vanguard]"
+# Poll Telegram for kill/clear/status while guard is running (seconds)
+telegram_poll_sec: 3
+secrets_file: /home/ztothez/bb/secrets/hexstrike.env

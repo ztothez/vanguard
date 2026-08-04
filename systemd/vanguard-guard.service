@@ -1,0 +1,17 @@
+[Unit]
+Description=Vanguard kill/status API (127.0.0.1:8766)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/AI/Vanguard
+Environment=PYTHONPATH=%h/AI/Vanguard
+EnvironmentFile=-%h/AI/Vanguard/.env
+EnvironmentFile=-%h/bb/secrets/hexstrike.env
+ExecStart=%h/AI/Fathom/.venv/bin/python -m vanguard serve
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
