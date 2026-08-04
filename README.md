@@ -1,4 +1,4 @@
-# Vanguard — device defense guard for Fathom
+# Vanguard, device defense guard for Fathom
 
 Monitors Fathom ML / rogue behavior. Alerts via **Telegram** (same bot as `~/bb`), heartbeats / fails via **Cronitor**, and exposes a **loopback kill API** so you can stop Fathom with one request.
 
@@ -8,7 +8,7 @@ Monitors Fathom ML / rogue behavior. Alerts via **Telegram** (same bot as `~/bb`
 |------|------|
 | `config.yaml` | Checks, ports, Cronitor monitor name |
 | `.env` | `VANGUARD_KILL_TOKEN` (mode 600) |
-| `data/fathom.kill` | Kill switch file — Fathom refuses work when present |
+| `data/fathom.kill` | Kill switch file, Fathom refuses work when present |
 | `vanguard/` | monitor, checks, telegram, cronitor, kill API |
 
 ## Commands
@@ -92,7 +92,7 @@ Outbound: alerts on trips / kill / clear.
 
 Unknown chatter is ignored (no spam). Other chats are ignored.
 
-## Discord (direct webhook — recommended)
+## Discord (direct webhook, recommended)
 
 Cronitor only posts to Discord if you attach a Discord integration to the monitor in the Cronitor UI. Vanguard also posts **directly** when you set:
 
