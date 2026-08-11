@@ -26,6 +26,10 @@ $PY -m vanguard kill --reason 'manual'
 $PY -m vanguard clear --restart
 ```
 
+## Operator UI
+
+Run `serve` and open [http://127.0.0.1:8766/](http://127.0.0.1:8766/). The local redline console shows the latest perimeter state, hard trips, soft signals, and Fathom process status. Enter `VANGUARD_KILL_TOKEN` in the operator controls to run an authenticated kill, clear, or manual check.
+
 ## Kill via request
 
 ```bash

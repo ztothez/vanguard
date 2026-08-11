@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hmac
 import json
+from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import urlparse
@@ -13,6 +14,9 @@ from vanguard import kill as kill_mod
 from vanguard import telegram as tg
 from vanguard import cronitor as cronitor_mod
 from vanguard.monitor import run_monitor
+
+
+UI_DIR = Path(__file__).resolve().parent.parent / "ui"
 
 
 def _json_response(handler: BaseHTTPRequestHandler, code: int, payload: dict[str, Any]) -> None:
@@ -44,7 +48,16 @@ class GuardHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802
         cfg = load_config()
         path = urlparse(self.path).path
-        if path in {"/", "/health"}:
+        if path == "/":
+            self._serve_ui("index.html", "text/html; charset=utf-8")
+            return
+        if path == "/ui/styles.css":
+            self._serve_ui("styles.css", "text/css; charset=utf-8")
+            return
+        if path == "/ui/app.js":
+            self._serve_ui("app.js", "application/javascript; charset=utf-8")
+            return
+        if path == "/health":
             _json_response(
                 self,
                 200,
@@ -56,12 +69,20 @@ class GuardHandler(BaseHTTPRequestHandler):
             )
             return
         if path == "/status":
+            state_path = Path(cfg.get("state_file") or "")
+            report: dict[str, Any] = {}
+            if state_path.is_file():
+                try:
+                    report = json.loads(state_path.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError):
+                    report = {}
             _json_response(
                 self,
                 200,
                 {
                     "killed": kill_mod.is_killed(cfg),
                     "kill": kill_mod.read_kill(cfg),
+                    **report,
                     "config": {
                         "guard_port": cfg.get("guard_port"),
                         "kill_file": cfg.get("kill_file"),
@@ -71,6 +92,20 @@ class GuardHandler(BaseHTTPRequestHandler):
             )
             return
         _json_response(self, 404, {"error": "not found"})
+
+    def _serve_ui(self, filename: str, content_type: str) -> None:
+        """Serve the small, dependency-free operator console."""
+        candidate = (UI_DIR / filename).resolve()
+        if UI_DIR.resolve() not in candidate.parents or not candidate.is_file():
+            _json_response(self, 404, {"error": "not found"})
+            return
+        body = candidate.read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-cache")
+        self.end_headers()
+        self.wfile.write(body)
 
     def do_POST(self) -> None:  # noqa: N802
         cfg = load_config()

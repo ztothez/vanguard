@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vanguard — Device defense</title>
+  <meta name="description" content="Vanguard operator console for Fathom device defense.">
+  <link rel="stylesheet" href="/ui/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Vanguard home">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span>Vanguard</span>
+      </a>
+      <div class="topbar-meta"><span class="live-dot"></span><span>LOCAL GUARD</span><span class="mono" id="clock">--:--:--</span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="kicker">Device defense / Fathom perimeter</p>
+          <h1>Keep the line.<br><em>Know what crosses it.</em></h1>
+          <p class="lede">Vanguard watches Fathom’s runtime, network posture, and tool activity. If behavior leaves policy, the guard can stop it before it travels further.</p>
+        </div>
+        <div class="radar" aria-hidden="true"><span class="radar-sweep"></span><span class="radar-point p1"></span><span class="radar-point p2"></span><span class="radar-point p3"></span></div>
+      </section>
+
+      <section class="status-hero panel" id="protection-panel">
+        <div class="status-orb"><span></span></div>
+        <div class="status-copy"><p class="kicker">Protection state</p><h2 id="protection-state">Checking perimeter…</h2><p id="protection-detail">Loading the latest guard report.</p></div>
+        <div class="status-time"><span>LAST SIGNAL</span><strong id="last-signal">—</strong><small id="signal-age">Awaiting signal</small></div>
+      </section>
+
+      <section class="metrics" aria-label="Guard metrics">
+        <article class="metric panel"><span class="metric-label">FATHOM SERVICE</span><strong id="fathom-state">—</strong><small id="fathom-pids">Process state unknown</small></article>
+        <article class="metric panel"><span class="metric-label">HARD TRIPS</span><strong id="hard-trips">—</strong><small>Auto-kill policy events</small></article>
+        <article class="metric panel"><span class="metric-label">SOFT SIGNALS</span><strong id="soft-signals">—</strong><small>Observed, no intervention</small></article>
+        <article class="metric panel"><span class="metric-label">GUARD PORT</span><strong id="guard-port">—</strong><small>Loopback only</small></article>
+      </section>
+
+      <section class="workspace">
+        <div class="panel events-panel"><div class="panel-head"><div><p class="kicker">Signal log</p><h2>Recent perimeter activity</h2></div><div class="panel-actions"><button class="quiet-button" id="check">Run check</button><button class="quiet-button" id="refresh">Refresh</button></div></div><div id="events" class="events"><div class="empty">No report received yet.</div></div></div>
+        <aside class="panel action-panel"><p class="kicker">Operator controls</p><h2>Intervene</h2><p class="muted">Actions require the Vanguard token. The kill switch writes a local stop file and can stop <span class="mono">fathom-serve</span>.</p><label for="token">Guard token</label><input id="token" type="password" autocomplete="off" placeholder="VANGUARD_KILL_TOKEN"><label for="reason">Reason</label><input id="reason" value="operator intervention"><div class="actions"><button class="danger-button" id="kill">Engage kill switch</button><button class="clear-button" id="clear">Clear + resume Fathom</button></div><p class="form-status" id="form-status" role="status"></p></aside>
+      </section>
+
+      <section class="checks panel"><div class="panel-head"><div><p class="kicker">Policy surface</p><h2>What Vanguard watches</h2></div><span class="badge">AUTO-KILL ENABLED</span></div><div class="check-grid"><div><span class="check-icon">01</span><div><strong>Learn network</strong><p>FATHOM_ML_LEARN_NETWORK must remain off.</p></div></div><div><span class="check-icon">02</span><div><strong>Rogue posture</strong><p>Auto-attack and unrestricted learning stay blocked.</p></div></div><div><span class="check-icon">03</span><div><strong>Tool activity</strong><p>Scanner processes are surfaced as soft signals.</p></div></div></div></section>
+    </main>
+    <footer><span>VANGUARD / DEVICE DEFENSE</span><span class="mono">127.0.0.1:8766</span></footer>
+  </div>
+  <script src="/ui/app.js"></script>
+</body>
+</html>
